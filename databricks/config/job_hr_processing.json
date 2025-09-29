@@ -1,0 +1,50 @@
+{
+  "name": "HR XML Processing Job",
+  "new_cluster": {
+    "cluster_name": "hr-processing-cluster",
+    "spark_version": "13.3.x-scala2.12",
+    "node_type_id": "i3.xlarge",
+    "driver_node_type_id": "i3.xlarge",
+    "num_workers": 4,
+    "spark_conf": {
+      "spark.sql.adaptive.enabled": "true",
+      "spark.sql.adaptive.coalescePartitions.enabled": "true",
+      "spark.sql.broadcast.threshold": "10MB"
+    },
+    "custom_tags": {
+      "job": "hr-processing"
+    }
+  },
+  "libraries": [
+    {
+      "pypi": {
+        "package": "spark-xml"
+      }
+    }
+  ],
+  "notebook_task": {
+    "notebook_path": "/databricks/notebooks/hr_xml_processing",
+    "base_parameters": {
+      "input_xml_path": "/FileStore/shared_uploads/HR.xml",
+      "output_csv_path": "/FileStore/shared_uploads/output/hr_csv",
+      "output_delta_path": "/FileStore/shared_uploads/output/hr_delta"
+    }
+  },
+  "email_notifications": {
+    "on_start": [],
+    "on_success": ["data-engineering@company.com"],
+    "on_failure": ["data-engineering@company.com", "alerts@company.com"]
+  },
+  "timeout_seconds": 7200,
+  "max_retries": 3,
+  "retry_on_timeout": true,
+  "schedule": {
+    "quartz_cron_expression": "0 30 2 * * ?",
+    "timezone_id": "UTC",
+    "pause_status": "UNPAUSED"
+  },
+  "tags": {
+    "workflow": "hr-processing",
+    "source": "informatica-migration"
+  }
+}
