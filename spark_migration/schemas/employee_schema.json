@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "employees": {
+      "type": "object",
+      "properties": {
+        "employee": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EMPLOYEE_ID": {
+                "type": "integer",
+                "description": "Employee ID (byte in Informatica)"
+              },
+              "FIRST_NAME": {
+                "type": "string",
+                "maxLength": 10000,
+                "description": "Employee first name"
+              },
+              "LAST_NAME": {
+                "type": "string",
+                "maxLength": 10000,
+                "description": "Employee last name"
+              },
+              "SALARY": {
+                "type": "integer",
+                "description": "Employee salary (short in Informatica)"
+              },
+              "DEPARTMENT_ID": {
+                "type": "integer",
+                "description": "Department ID (byte in Informatica)"
+              }
+            },
+            "required": ["EMPLOYEE_ID", "FIRST_NAME", "LAST_NAME", "SALARY", "DEPARTMENT_ID"]
+          }
+        }
+      }
+    }
+  }
+}

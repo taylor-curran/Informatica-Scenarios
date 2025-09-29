@@ -1,0 +1,73 @@
+{
+  "name": "InformaticaToSparkMigration",
+  "properties": {
+    "activities": [
+      {
+        "name": "EmployeeProcessing",
+        "type": "DatabricksNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "1:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30
+        },
+        "typeProperties": {
+          "notebookPath": "/spark_migration/jobs/employee_processing_job",
+          "baseParameters": {
+            "source_path": "/mnt/data/employees.xml",
+            "csv_output_path": "/mnt/output/emp_poc.csv",
+            "delta_output_path": "/mnt/delta/employees",
+            "commit_interval": "10000"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "DatabricksLinkedService",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "HRProcessing",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "EmployeeProcessing",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "policy": {
+          "timeout": "1:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30
+        },
+        "typeProperties": {
+          "notebookPath": "/spark_migration/jobs/hr_processing_job",
+          "baseParameters": {
+            "source_path": "/mnt/data/hr.xml",
+            "csv_output_path": "/mnt/output/hr.csv",
+            "delta_output_path": "/mnt/delta/hr",
+            "commit_interval": "10000"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "DatabricksLinkedService",
+          "type": "LinkedServiceReference"
+        }
+      }
+    ],
+    "parameters": {
+      "environment": {
+        "type": "string",
+        "defaultValue": "dev"
+      }
+    },
+    "variables": {
+      "processDate": {
+        "type": "String",
+        "defaultValue": "@formatDateTime(utcnow(), 'yyyy-MM-dd')"
+      }
+    },
+    "folder": {
+      "name": "InformaticaMigration"
+    }
+  }
+}

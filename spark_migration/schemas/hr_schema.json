@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "properties": {
+    "HR": {
+      "type": "object",
+      "properties": {
+        "Departments": {
+          "type": "object",
+          "properties": {
+            "Department": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DEPT_ID": {
+                    "type": "integer",
+                    "description": "Department ID (byte in Informatica)"
+                  },
+                  "DEPT_NAME": {
+                    "type": "string",
+                    "maxLength": 10000,
+                    "description": "Department name"
+                  },
+                  "Employees": {
+                    "type": "object",
+                    "properties": {
+                      "Employee": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "EMP_ID": {
+                              "type": "integer",
+                              "description": "Employee ID (byte in Informatica)"
+                            },
+                            "FIRST_NAME": {
+                              "type": "string",
+                              "maxLength": 10000,
+                              "description": "Employee first name"
+                            },
+                            "LAST_NAME": {
+                              "type": "string",
+                              "maxLength": 10000,
+                              "description": "Employee last name"
+                            },
+                            "SALARY": {
+                              "type": "integer",
+                              "description": "Employee salary (short in Informatica)"
+                            }
+                          },
+                          "required": ["EMP_ID", "FIRST_NAME", "LAST_NAME", "SALARY"]
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": ["DEPT_ID", "DEPT_NAME", "Employees"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
