@@ -1,0 +1,7 @@
+XPK_Department,DEPT_ID,DEPT_NAME,XPK_Employee,FK_Department,EMP_ID,FIRST_NAME,LAST_NAME,SALARY
+1,10,Engineering,1,1,101,John,Doe,75000
+1,10,Engineering,2,1,102,Jane,Smith,85000
+1,10,Engineering,3,1,103,Bob,Johnson,70000
+2,20,Sales,4,2,201,Alice,Williams,65000
+2,20,Sales,5,2,202,Charlie,Brown,68000
+4,40,HR,6,4,401,David,Miller,72000
