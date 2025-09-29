@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<employees>
+    <employee>
+        <EMPLOYEE_ID>1</EMPLOYEE_ID>
+        <FIRST_NAME>John</FIRST_NAME>
+        <LAST_NAME>Smith</LAST_NAME>
+        <SALARY>75000</SALARY>
+        <DEPARTMENT_ID>10</DEPARTMENT_ID>
+    </employee>
+    <employee>
+        <EMPLOYEE_ID>2</EMPLOYEE_ID>
+        <FIRST_NAME>Jane</FIRST_NAME>
+        <LAST_NAME>Doe</LAST_NAME>
+        <SALARY>82000</SALARY>
+        <DEPARTMENT_ID>20</DEPARTMENT_ID>
+    </employee>
+    <employee>
+        <EMPLOYEE_ID>3</EMPLOYEE_ID>
+        <FIRST_NAME>Mike</FIRST_NAME>
+        <LAST_NAME>Johnson</LAST_NAME>
+        <SALARY>68000</SALARY>
+        <DEPARTMENT_ID>10</DEPARTMENT_ID>
+    </employee>
+    <employee>
+        <EMPLOYEE_ID>4</EMPLOYEE_ID>
+        <FIRST_NAME>Sarah</FIRST_NAME>
+        <LAST_NAME>Wilson</LAST_NAME>
+        <SALARY>91000</SALARY>
+        <DEPARTMENT_ID>30</DEPARTMENT_ID>
+    </employee>
+    <employee>
+        <EMPLOYEE_ID>5</EMPLOYEE_ID>
+        <FIRST_NAME>David</FIRST_NAME>
+        <LAST_NAME>Brown</LAST_NAME>
+        <SALARY>77000</SALARY>
+        <DEPARTMENT_ID>20</DEPARTMENT_ID>
+    </employee>
+</employees>
